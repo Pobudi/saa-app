@@ -1,0 +1,6 @@
+{
+  "appId": "com.bartosz.saarecap",
+  "appName": "SAA-C03 Recap",
+  "webDir": "www",
+  "android": { "backgroundColor": "#4fb3e8" }
+}

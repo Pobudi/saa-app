@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAA-C03 Recap</title>
+<style>
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(fonts/outfit-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(fonts/outfit-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* VOICE: calm, exam-desk focused; one thing to do at a time
+   IDEA: an index-card box with section dividers - recap, drill, test
+   PICTURE: the active card / question itself, large, at the top of each view
+   COLOUR+TYPE: sky field #4fb3e8, ink #10223a, orange #ff7a1a for what matters; Outfit + Inter
+   LAYOUT: colour band with section + progress, tabs, one working panel beneath */
+:root{color-scheme:light dark;--bg:light-dark(#f6f9fc,#0b1726);--card:light-dark(#fff,#12233a);--ink:light-dark(#10223a,#e8f0f8);--mute:light-dark(#566a80,#9fb2c6);--line:light-dark(#dbe5ee,#22384f);--sky:#4fb3e8;--skyd:light-dark(#1f7fb8,#7cc8f0);--band:light-dark(#4fb3e8,#123a5c);--bandink:light-dark(#10223a,#e8f0f8);--or:#ff7a1a;--ok:light-dark(#0f8a5f,#3fd29b);--bad:light-dark(#c8341b,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:light-dark(#eaf2f9,#1b3150);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:var(--bandink);padding:22px 0 0}
+.toprow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+.eb{font-size:14px;font-weight:600;opacity:.8}
+.top h1{font-size:clamp(28px,5vw,44px);margin-top:4px}
+.sel{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+select{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:0;background:light-dark(#fff,#0b1726);color:var(--ink);max-width:min(340px,90vw)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 18px}
+.stat{background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));border-radius:12px;padding:10px 14px}
+.stat b{display:block;font:600 clamp(22px,4vw,30px)/1.1 Outfit,sans-serif}
+.stat span{font-size:13px;opacity:.85}
+.meter{height:6px;background:light-dark(rgba(16,34,58,.15),rgba(255,255,255,.12));border-radius:3px;margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--or);border-radius:3px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tab{flex:none;border:0;background:transparent;padding:12px 16px;min-height:44px;font-weight:600;border-radius:10px 10px 0 0;color:var(--bandink);opacity:.8;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+@media(max-width:420px){.tab{padding:12px 11px;font-size:15px}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div class="toprow">
+   <div><div class="eb">AWS Solutions Architect Associate · SAA-C03 · <span id="secNum">Section 9</span></div><h1 id="secTitle">RDS, Aurora &amp; ElastiCache</h1></div>
+   <label class="sel">Section<select id="secSel"></select></label>
+  </div>
+  <div class="stats">
+   <div class="stat"><b id="stMast">0/0</b><span>flashcards mastered</span><div class="meter"><i id="mMast" style="width:0"></i></div></div>
+   <div class="stat"><b id="stBest">–</b><span id="bestLbl">best exam score</span><div class="meter"><i id="mBest" style="width:0"></i></div></div>
+   <div class="stat"><b id="stMiss">0</b><span>questions to retry</span></div>
+  </div>
+  <nav class="tabs" role="tablist">
+   <button class="tab" role="tab" data-v="cards" aria-selected="true">Flashcards</button>
+   <button class="tab" role="tab" data-v="quiz" aria-selected="false">Exam</button>
+   <button class="tab" role="tab" data-v="recap" aria-selected="false" id="recapTab">Recap</button>
+   <button class="tab" role="tab" data-v="settings" aria-selected="false">Settings</button>
+  </nav>
+ </div>
+</header>
+
+<style>
+main{padding:24px 0 48px}
+.panel[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:14px;color:var(--mute);font-size:14px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.or{background:var(--or);color:#10223a;border-color:var(--or)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:18px;min-height:300px;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 30px -18px rgba(16,34,58,.35);cursor:pointer;position:relative}
+.fc .lbl{position:absolute;top:14px;left:18px;font-size:13px;font-weight:600;color:var(--mute)}
+.fc .box{position:absolute;top:14px;right:18px;font-size:13px;color:var(--mute)}
+.fc .q{font:600 clamp(21px,3.2vw,28px)/1.25 Outfit,sans-serif}
+.fc .a{margin-top:18px;padding-top:18px;border-top:2px solid var(--or);font-size:17px}
+.fc .a ul{margin:6px 0 0;padding-left:20px}
+.hint{font-size:13px;color:var(--mute);margin-top:12px}
+.leit{display:flex;gap:4px;margin-top:14px}
+.leit div{flex:1;text-align:center;font-size:12px;color:var(--mute)}
+.leit i{display:block;height:28px;border-radius:6px;background:var(--line);margin-bottom:3px;position:relative;overflow:hidden}
+.leit i em{position:absolute;inset:auto 0 0 0;background:var(--sky)}
+.done{text-align:center;padding:40px 20px}
+.done h2{font-size:32px;margin-bottom:8px}
+</style>
+<main class="wrap">
+ <section class="panel" id="p-cards">
+  <div class="bar"><span id="cardPos"></span><span class="row"><button class="btn" id="cardShuffle">Restart session</button><button class="btn" id="cardReset">Reset progress</button></span></div>
+  <div id="cardArea"></div>
+  <div class="leit" id="leit" aria-label="Cards per box"></div>
+  <p class="hint">Space or click flips the card. Press 1 for "Again" and 2 for "Got it". Cards you miss go back to box 1 and come up first next time. A card counts as mastered once it reaches box 4.</p>
+ </section>
+
+<style>
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 10px 30px -18px rgba(16,34,58,.35)}
+.qcard .q{font:600 clamp(19px,2.6vw,23px)/1.35 Outfit,sans-serif;margin:0 0 6px}
+.qcard .multi{color:var(--or);font-weight:600;font-size:14px;margin-bottom:12px}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:transparent;border-radius:12px;padding:12px 14px;min-height:44px;font-size:16px}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600}
+.opt[aria-pressed=true]{border-color:var(--skyd)}
+.opt[aria-pressed=true] .k{background:var(--skyd);color:var(--bg);border-color:var(--skyd)}
+.opt.right{border-color:var(--ok);background:light-dark(#e8f7f0,#0f2e26)}
+.opt.wrong{border-color:var(--bad);background:light-dark(#fdecea,#3a1a17)}
+.why{border-left:4px solid var(--or);padding:10px 16px;background:light-dark(#fff6ee,#2a2318);border-radius:0 10px 10px 0;margin:8px 0 16px}
+.why b{display:block;margin-bottom:4px}
+.res{display:grid;gap:8px;margin:18px 0;text-align:left}
+.res div{padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.res .x{border-left:4px solid var(--bad)}
+</style>
+ <section class="panel" id="p-quiz" hidden>
+  <div class="bar"><span id="qPos"></span><span class="row"><button class="btn" id="qAll">All questions</button><button class="btn" id="qMiss">Retry mistakes only</button></span></div>
+  <div id="quizArea"></div>
+ </section>
+
+<style>
+.recap{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.rc h3{font-size:19px;margin-bottom:8px}
+.rc ul{margin:0;padding-left:18px}.rc li{margin:4px 0}
+.trap{grid-column:1/-1;background:light-dark(#fff6ee,#2a2318);border-color:var(--or)}
+pre{background:light-dark(#0f2136,#08111d);color:#dbe9f6;padding:14px 16px;border-radius:10px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto;margin:8px 0 0}
+</style>
+ <section class="panel" id="p-recap" hidden>
+  <div class="recap" id="recapArea"></div>
+ </section>
+<style>
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:12px 0}
+.dl label{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:15px}
+.dl input{width:22px;height:22px;flex:none;accent-color:var(--or)}
+.dl .n{flex:none;width:28px;font-weight:600;color:var(--mute)}
+.dl label.on{border-color:var(--skyd)}
+#p-settings h2{font-size:22px;margin:8px 0 6px}#p-settings>p{color:var(--mute);margin:0 0 10px;max-width:62ch}
+</style>
+ <section class="panel" id="p-settings" hidden>
+  <h2>Sections done</h2>
+  <p>Tick the course sections you have finished. Mixed review only uses flashcards and questions from ticked sections. Every section stays open on its own, so you can preview any of them.</p>
+  <div class="row"><button class="btn" id="doneUpTo">Mark done up to the current section</button><button class="btn" id="doneNone">Clear all</button></div>
+  <div class="dl" id="doneList"></div>
+  <div class="sync">
+ <h2>Move progress between devices</h2>
+ <p>Progress is saved on this device only. Export makes a code holding your flashcard boxes, mistakes and best scores. Paste it into Import on another device, such as the Android app.</p>
+ <div class="row"><button class="btn" id="exBtn">Export progress</button><button class="btn" id="imBtn">Import progress</button></div>
+ <div id="syncBox" hidden><textarea id="syncTxt" spellcheck="false" aria-label="Progress code"></textarea><div class="row"><button class="btn pri" id="syncAct"></button></div></div>
+ <p id="syncMsg" role="status"></p>
+  </div>
+ </section>
+</main>
+
+<style>
+.sync{padding:8px 0 56px;border-top:1px solid var(--line)}
+.sync h2{font-size:22px;margin:24px 0 6px}.sync p{color:var(--mute);margin:0 0 12px;max-width:62ch}
+.sync textarea{width:100%;min-height:110px;font:14px/1.4 ui-monospace,Menlo,monospace;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:10px 0}
+#syncMsg{font-weight:600;color:var(--ink)}
+.xtag{display:inline-block;font-size:12px;font-weight:600;color:#10223a;background:var(--or);border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.rc.x{border-style:dashed;border-color:var(--skyd)}
+</style>
+
+<script src="data.js"></script>
+<script>
+{
+const SECTIONS=window.SECTIONS||[];
+const DEFAULT_DONE=['iam-cli','ec2-basics','ec2-saa','ec2-storage','elb-asg','rds-aurora-cache'];
+const MIXED={id:'mixed',title:'Mixed review',mixed:true};
+const BYID=Object.fromEntries(SECTIONS.map(s=>[s.id,s]));
+const MIXQ=20;
+
+const $=s=>document.querySelector(s);
+const KEY='saa-c03-recap-v1';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){store={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const st=id=>store[id]||(store[id]={box:{},best:null,miss:[]});
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cfg=()=>{if(!store._cfg||!Array.isArray(store._cfg.done))store._cfg={done:DEFAULT_DONE.slice()};return store._cfg};
+const isDone=id=>cfg().done.includes(id);
+const DONE=()=>SECTIONS.filter(s=>isDone(s.id));
+const secs=()=>sec.mixed?DONE():[sec];
+const cardRefs=()=>secs().flatMap(s=>s.cards.map((c,i)=>({s:s.id,i})));
+const quizRefs=()=>secs().flatMap(s=>s.quiz.map((c,i)=>({s:s.id,i})));
+const missRefs=()=>secs().flatMap(s=>st(s.id).miss.map(i=>({s:s.id,i})));
+const boxOf=r=>st(r.s).box[r.i]||1;
+const cardOf=r=>BYID[r.s].cards[r.i];
+const qOf=r=>BYID[r.s].quiz[r.i];
+const tag=r=>sec.mixed?BYID[r.s].n+' · '+BYID[r.s].title:'';
+
+let sec=SECTIONS[SECTIONS.length-1],view='cards';
+const sel=$('#secSel');
+function buildSelect(){const d=DONE(),nd=SECTIONS.filter(s=>!isDone(s.id)),o=s=>`<option value="${s.id}">${s.n} · ${s.title}</option>`;
+ sel.innerHTML=`<option value="mixed">Mixed review · ${d.length} done section${d.length===1?'':'s'}</option>`+(d.length?'<optgroup label="Done">'+d.map(o).join('')+'</optgroup>':'')+(nd.length?'<optgroup label="Not done yet">'+nd.map(o).join('')+'</optgroup>':'');sel.value=sec.id}
+sel.addEventListener('change',()=>{location.hash=sel.value});
+
+function stats(){
+ const refs=cardRefs(),n=refs.length,m=refs.filter(r=>boxOf(r)>=4).length,best=st(sec.id).best;
+ $('#stMast').textContent=m+'/'+n;$('#mMast').style.width=(n?m/n*100:0)+'%';
+ $('#stBest').textContent=best==null?'–':Math.round(best*100)+'%';$('#mBest').style.width=(best||0)*100+'%';
+ $('#bestLbl').textContent=sec.mixed?'best mixed exam (20 random)':'best exam score';
+ $('#stMiss').textContent=missRefs().length;
+ const cnt=[1,2,3,4,5].map(b=>refs.filter(r=>boxOf(r)===b).length),mx=Math.max(1,...cnt);
+ $('#leit').innerHTML=cnt.map((c,i)=>`<div><i><em style="height:${c/mx*100}%"></em></i>Box ${i+1} · ${c}</div>`).join('');
+}
+
+/* flashcards */
+let queue=[],qi=0,flipped=false;
+function newSession(){queue=shuffle(cardRefs()).sort((a,b)=>boxOf(a)-boxOf(b));if(sec.mixed)queue=queue.slice(0,40);qi=0;flipped=false;drawCard()}
+function drawCard(){
+ const area=$('#cardArea');
+ if(sec.mixed&&!DONE().length){$('#cardPos').textContent='';area.innerHTML='<div class="fc done"><h2>Nothing to review yet</h2><p>Mark the sections you have finished in the Settings tab.</p></div>';stats();return}
+ if(qi>=queue.length){$('#cardPos').textContent='Session complete';area.innerHTML=`<div class="fc done"><h2>Deck done</h2><p>Restart the session to go again. Cards in lower boxes come up first.</p><div class="row" style="justify-content:center"><button class="btn pri" id="again2">Restart session</button></div></div>`;$('#again2').onclick=newSession;stats();return}
+ const r=queue[qi],c=cardOf(r),b=boxOf(r);
+ $('#cardPos').textContent=`Card ${qi+1} of ${queue.length}`+(sec.mixed?' · weakest 40 first':'');
+ area.innerHTML=`<div class="fc" id="fc" tabindex="0" role="button" aria-label="Flip card"><span class="lbl">${flipped?'Answer':'Question'}${sec.mixed?' · '+tag(r):''}${c.x?' · beyond the course':''}</span><span class="box">Box ${b}</span><div class="q">${c.q}</div>${flipped?`<div class="a">${c.a}</div>`:''}</div>
+ <div class="row" style="margin-top:14px">${flipped?`<button class="btn" id="bAgain">1 · Again</button><button class="btn or" id="bGood">2 · Got it</button>`:`<button class="btn pri" id="bFlip">Show answer</button>`}</div>`;
+ $('#fc').onclick=()=>{if(!flipped){flipped=true;drawCard()}};
+ if(flipped){$('#bAgain').onclick=()=>grade(false);$('#bGood').onclick=()=>grade(true)}else $('#bFlip').onclick=()=>{flipped=true;drawCard()};
+ stats();
+}
+function grade(ok){const r=queue[qi],s=st(r.s);s.box[r.i]=ok?Math.min(5,boxOf(r)+1):1;if(!ok)queue.push(r);save();qi++;flipped=false;drawCard()}
+$('#cardShuffle').onclick=newSession;
+let resetArm=false;
+$('#cardReset').onclick=e=>{const b=e.currentTarget;if(!resetArm){resetArm=true;b.textContent=sec.mixed?'Resets ALL sections. Click again':'Click again to confirm';setTimeout(()=>{resetArm=false;b.textContent='Reset progress'},3000);return}resetArm=false;b.textContent='Reset progress';secs().forEach(s=>st(s.id).box={});save();newSession()};
+
+/* quiz */
+let qList=[],qk=0,picked=new Set(),checked=false,score=0,wrongs=[],fullRun=false;
+function startQuiz(onlyMiss){qList=shuffle(onlyMiss?missRefs():quizRefs());fullRun=!onlyMiss;if(sec.mixed&&!onlyMiss)qList=qList.slice(0,MIXQ);qk=0;score=0;wrongs=[];picked=new Set();checked=false;drawQ()}
+function drawQ(){
+ const area=$('#quizArea');
+ if(sec.mixed&&!DONE().length){$('#qPos').textContent='';area.innerHTML='<div class="qcard done"><h2>Nothing to review yet</h2><p>Mark the sections you have finished in the Settings tab.</p></div>';return}$('#qMiss').disabled=!missRefs().length;
+ $('#qAll').textContent=sec.mixed?'New random '+MIXQ:'All questions';
+ if(!qList.length){$('#qPos').textContent='';area.innerHTML=`<div class="qcard done"><h2>No mistakes to retry</h2><p>Nice. Run all the questions instead.</p></div>`;return}
+ if(qk>=qList.length){
+  const pct=score/qList.length,s=st(sec.id);if(fullRun)s.best=Math.max(s.best||0,pct);save();stats();
+  $('#qPos').textContent='Finished';
+  area.innerHTML=`<div class="qcard done"><h2>${score} / ${qList.length}</h2><p>${pct>=.72?'That is above the roughly 72% pass mark.':'That is below the roughly 72% pass mark. Review the explanations, then retry your mistakes.'}</p>
+  ${wrongs.length?`<div class="res">${wrongs.map(r=>`<div class="x"><b>${qOf(r).q}</b><br>${qOf(r).w}</div>`).join('')}</div>`:''}
+  <div class="row" style="justify-content:center"><button class="btn pri" id="rAll">${sec.mixed?'New random '+MIXQ:'Run all again'}</button>${missRefs().length?'<button class="btn or" id="rMiss">Retry mistakes</button>':''}</div></div>`;
+  $('#rAll').onclick=()=>startQuiz(false);if($('#rMiss'))$('#rMiss').onclick=()=>startQuiz(true);return}
+ const r=qList[qk],q=qOf(r);
+ $('#qPos').textContent=`Question ${qk+1} of ${qList.length} · score ${score}`+(sec.mixed?' · '+tag(r):'');
+ area.innerHTML=`<div class="qcard"><p class="q">${q.q}${q.x?'<span class="xtag">Beyond the course</span>':''}</p>${q.multi?'<div class="multi">Choose TWO</div>':''}
+ <div class="opts">${q.o.map((o,j)=>{let c='';if(checked){if(q.a.includes(j))c='right';else if(picked.has(j))c='wrong'}return `<button class="opt ${c}" data-j="${j}" aria-pressed="${picked.has(j)}" ${checked?'disabled':''}><span class="k">${'ABCDE'[j]}</span><span>${o}</span></button>`}).join('')}</div>
+ ${checked?`<div class="why"><b>${isRight(q)?'Correct':'Not quite'}</b>${q.w}</div>`:''}
+ <div class="row">${checked?`<button class="btn pri" id="qNext">${qk+1<qList.length?'Next question':'See results'}</button>`:`<button class="btn pri" id="qCheck" ${picked.size!==(q.multi?2:1)?'disabled':''}>Check answer</button>`}</div></div>`;
+ area.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(q.multi){picked.has(j)?picked.delete(j):picked.size<2&&picked.add(j)}else picked=new Set([j]);drawQ()});
+ if(checked)$('#qNext').onclick=()=>{qk++;picked=new Set();checked=false;drawQ()};
+ else $('#qCheck').onclick=()=>{checked=true;const ok=isRight(q),s=st(r.s),m=new Set(s.miss);if(ok){score++;m.delete(r.i)}else{wrongs.push(r);m.add(r.i)}s.miss=[...m];save();stats();drawQ()};
+}
+const isRight=q=>q.a.length===picked.size&&q.a.every(x=>picked.has(x));
+$('#qAll').onclick=()=>startQuiz(false);$('#qMiss').onclick=()=>startQuiz(true);
+
+/* recap */
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const rc=(r,pre)=>`<div class="rc ${r.trap?'trap':''} ${r.x?'x':''}"><h3>${pre||''}${r.h}</h3><ul>${r.b.map(x=>`<li>${x}</li>`).join('')}</ul>${r.code?`<pre>${esc(r.code)}</pre>`:''}</div>`;
+function drawRecap(){$('#recapArea').innerHTML=sec.mixed?SECTIONS.map(s=>{const t=s.recap.find(r=>r.trap);return t?rc(t,s.n+' · '+s.title+': '):''}).join(''):sec.recap.map(r=>rc(r)).join('')}
+
+function setView(v){view=v;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));['cards','quiz','recap','settings'].forEach(p=>$('#p-'+p).hidden=p!==v);if(v==='settings')drawSettings()}
+function drawSettings(){$('#doneList').innerHTML=SECTIONS.map(s=>`<label class="${isDone(s.id)?'on':''}"><input type="checkbox" data-id="${s.id}" ${isDone(s.id)?'checked':''}><span class="n">${s.n}</span><span>${s.title}</span></label>`).join('');
+ $('#doneList').querySelectorAll('input').forEach(i=>i.onchange=()=>{const d=new Set(cfg().done);i.checked?d.add(i.dataset.id):d.delete(i.dataset.id);setDone([...d])})}
+function setDone(ids){cfg().done=SECTIONS.map(s=>s.id).filter(id=>ids.includes(id));save();buildSelect();drawSettings();if(sec.mixed){newSession();startQuiz(false);drawRecap()}stats();$('#secNum').textContent=numLine()}
+$('#doneUpTo').onclick=()=>{const n=sec.mixed?Math.max(0,...DONE().map(s=>s.n)):sec.n;setDone(SECTIONS.filter(s=>s.n<=n).map(s=>s.id))};
+let clrArm=false;$('#doneNone').onclick=e=>{const b=e.currentTarget;if(!clrArm){clrArm=true;b.textContent='Click again to clear';setTimeout(()=>{clrArm=false;b.textContent='Clear all'},3000);return}clrArm=false;b.textContent='Clear all';setDone([])};
+const numLine=()=>sec.mixed?(DONE().length?DONE().length+' done sections · exam traps on the recap tab':'No sections marked done yet: tick them in Settings'):'Section '+sec.n+(isDone(sec.id)?' · done':' · not done yet');
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setView(t.dataset.v));
+$('#recapTab').textContent='Recap';
+
+function load(){const id=location.hash.slice(1),d=DONE();sec=id==='mixed'?MIXED:(BYID[id]||d[d.length-1]||SECTIONS[0]);buildSelect();$('#secTitle').textContent=sec.mixed?'Mixed review':sec.title;$('#secNum').textContent=numLine();newSession();startQuiz(false);drawRecap();stats();if(view==='settings')drawSettings()}
+window.addEventListener('hashchange',load);
+
+document.addEventListener('keydown',e=>{if(view!=='cards'||/TEXTAREA|INPUT/.test(e.target.tagName)||/SELECT|BUTTON/.test(e.target.tagName)&&e.key===' ')return;
+ if(e.key===' '&&!flipped&&qi<queue.length){e.preventDefault();flipped=true;drawCard()}
+ else if(flipped&&e.key==='1')grade(false);else if(flipped&&e.key==='2')grade(true)});
+/* export / import */
+const enc=o=>'SAA1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=t=>{t=t.trim();if(!t.startsWith('SAA1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(5)))));if(!o||typeof o!=='object'||Array.isArray(o))throw 0;return o};
+let syncMode='',imArm=false;
+const box=$('#syncBox'),txt=$('#syncTxt'),act=$('#syncAct'),msg=$('#syncMsg');
+$('#exBtn').onclick=()=>{syncMode='ex';box.hidden=false;txt.value=enc(store);txt.readOnly=true;act.textContent='Copy code';msg.textContent='';txt.focus();txt.select()};
+$('#imBtn').onclick=()=>{syncMode='im';box.hidden=false;txt.value='';txt.readOnly=false;act.textContent='Import and replace progress';imArm=false;msg.textContent='';txt.focus()};
+act.onclick=async()=>{
+ if(syncMode==='ex'){txt.select();try{await navigator.clipboard.writeText(txt.value);msg.textContent='Copied. Paste it into Import on the other device.'}catch(e){msg.textContent='Copy blocked here. The code is selected, so copy it manually.'}return}
+ let o;try{o=dec(txt.value)}catch(e){msg.textContent='That is not a valid progress code.';return}
+ if(!imArm){imArm=true;act.textContent='Click again: this replaces progress on this device';return}
+ imArm=false;act.textContent='Import and replace progress';store=o;cfg();save();load();msg.textContent='Progress imported.';box.hidden=true};
+
+load();
+}
+</script>
+</body>
+</html>
