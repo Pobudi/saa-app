@@ -20,7 +20,8 @@
    PICTURE: the active card or question, large, with progress always visible
    COLOUR+TYPE: sky #4fb3e8, ink #10223a, orange #ff7a1a for the action; Outfit + Inter
    LAYOUT: sticky scope bar, one scrolling view, bottom tab bar in the thumb zone */
-:root{color-scheme:light dark;--bg:light-dark(#f3f6fa,#0a1524);--card:light-dark(#fff,#12223a);--card2:light-dark(#eef3f8,#182b45);--ink:light-dark(#10223a,#e6eef7);--mute:light-dark(#5b6d82,#9db0c5);--line:light-dark(#dde6ef,#22374f);--sky:#4fb3e8;--skyd:light-dark(#1d7db6,#7cc8f0);--band:light-dark(#4fb3e8,#123a5c);--bandink:light-dark(#0d1d31,#e6eef7);--or:#ff7a1a;--ok:light-dark(#0e8a5e,#3fd29b);--okbg:light-dark(#e6f6ef,#0f2e26);--bad:light-dark(#cf3e27,#ff8a70);--badbg:light-dark(#fdece8,#3a1a17);--sh:0 1px 2px rgba(16,34,58,.06),0 8px 24px -12px rgba(16,34,58,.25);--safe-b:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fa,#0a1524);--card:light-dark(#fff,#12223a);--card2:light-dark(#eef3f8,#182b45);--ink:light-dark(#10223a,#e6eef7);--mute:light-dark(#5b6d82,#9db0c5);--line:light-dark(#dde6ef,#22374f);--sky:#4fb3e8;--skyd:light-dark(#1d7db6,#7cc8f0);--band:light-dark(#4fb3e8,#123a5c);--bandink:light-dark(#0d1d31,#e6eef7);--or:#ff7a1a;--ok:light-dark(#0e8a5e,#3fd29b);--okbg:light-dark(#e6f6ef,#0f2e26);--bad:light-dark(#cf3e27,#ff8a70);--badbg:light-dark(#fdece8,#3a1a17);--sh:0 1px 2px rgba(16,34,58,.06),0 8px 24px -12px rgba(16,34,58,.25);--safe-b:env(safe-area-inset-bottom,0px);--nav-h:64px;--dock-h:0px}
+html{scroll-padding-top:84px;scroll-padding-bottom:calc(var(--nav-h) + var(--dock-h) + 16px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -61,7 +62,7 @@ code{font:13.5px/1.4 ui-monospace,Menlo,monospace;background:var(--card2);paddin
 <header class="top"><div class="wrap" id="topbar"></div></header>
 
 <style>
-main{padding:16px 0 calc(100px + var(--safe-b))}
+main.wrap{padding-top:16px;padding-bottom:calc(var(--nav-h) + var(--dock-h) + 28px)}
 .view[hidden]{display:none}
 /* home */
 .hero{background:var(--band);color:var(--bandink);border-radius:22px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;box-shadow:var(--sh)}
@@ -111,12 +112,11 @@ main{padding:16px 0 calc(100px + var(--safe-b))}
 .dots{display:flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--or)}
 .tint{position:absolute;top:16px;z-index:2;font:800 18px Outfit,sans-serif;padding:6px 14px;border-radius:10px;border:3px solid;opacity:0;pointer-events:none;transform:rotate(-8deg)}
 .tint.l{left:16px;color:var(--bad);border-color:var(--bad)}.tint.r{right:16px;color:var(--ok);border-color:var(--ok);transform:rotate(8deg)}
-.dock{position:fixed;left:0;right:0;bottom:calc(68px + var(--safe-b));z-index:15;padding:10px 0;background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.dock{position:fixed;left:0;right:0;bottom:var(--nav-h);z-index:15;padding:10px 0 12px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
 .dock .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dock .wrap.one{grid-template-columns:1fr}
 .dock .btn{min-height:56px;font-size:17px;border-radius:16px}
 .btn.again{background:var(--badbg);color:var(--bad);border-color:transparent}.btn.good{background:var(--okbg);color:var(--ok);border-color:transparent}
 .btn kbd{font:600 11px Inter,sans-serif;opacity:.6;border:1px solid currentColor;border-radius:4px;padding:0 4px}
-.has-dock{padding-bottom:84px}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
 </style>
 <section class="view" id="v-cards" hidden></section>
@@ -204,7 +204,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
 .sheet .bdy{overflow-y:auto;padding:4px 16px 20px;overscroll-behavior:contain}
 .srow.cur{border-color:var(--or);box-shadow:0 0 0 1px var(--or) inset}
 @keyframes up{from{transform:translateY(40%);opacity:.4}}@keyframes fade{from{opacity:0}}
-.toast{position:fixed;left:50%;bottom:calc(150px + var(--safe-b));transform:translateX(-50%) translateY(20px);z-index:60;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--dock-h) + 16px);transform:translateX(-50%) translateY(20px);z-index:60;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 </style>
 <div class="sheet" id="sheet" hidden><div class="bd" id="sheetBd"></div><div class="pn" role="dialog" aria-modal="true" aria-labelledby="sheetH"><div class="hd"><i></i><h2 id="sheetH">Choose what to study</h2></div><div class="bdy" id="sheetBody"></div></div></div>
@@ -370,7 +370,7 @@ function drawExam(){
  else $('#eCheck').onclick=check;
 }
 const ok=q=>q.a.length===ex.picked.size&&q.a.every(x=>ex.picked.has(x));
-function check(){const r=ex.q[ex.k],q=qOf(r),s=st(r.s),m=new Set(s.miss),good=ok(q);ex.checked=true;ex.res.push(good);if(good){ex.score++;m.delete(r.i)}else{ex.wr.push(r);m.add(r.i)}s.miss=[...m];bump();save();buzz(good?12:[10,40,10]);drawExam();const w=$('.why');if(w)w.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function check(){const r=ex.q[ex.k],q=qOf(r),s=st(r.s),m=new Set(s.miss),good=ok(q);ex.checked=true;ex.res.push(good);if(good){ex.score++;m.delete(r.i)}else{ex.wr.push(r);m.add(r.i)}s.miss=[...m];bump();save();buzz(good?12:[10,40,10]);drawExam();requestAnimationFrame(()=>{measure();const w=$('.why');if(w)w.scrollIntoView({behavior:'smooth',block:'nearest'})})}
 
 /* recap */
 let rq='';
@@ -424,6 +424,13 @@ function openUpTo(){
  $('#sheetBody').querySelectorAll('.srow').forEach(b=>b.onclick=()=>{const n=BY[b.dataset.id].n;cfg().done=S.filter(s=>s.n<=n).map(s=>s.id);save();cs=null;ex=null;closeSheet();$('#sheetH').textContent='Choose what to study';drawSettings();toast('Sections up to '+n+' marked done')});
  $('#sheet').hidden=false;
 }
+
+/* layout: real heights of tab bar and action dock (they grow with system font size) */
+const root=document.documentElement;let lastN=-1,lastD=-1;
+function measure(){const n=$('.bnav').getBoundingClientRect().height,d=$('.dock'),dh=d&&!d.closest('[hidden]')?d.getBoundingClientRect().height:0;if(n!==lastN){root.style.setProperty('--nav-h',Math.ceil(n)+'px');lastN=n}if(dh!==lastD){root.style.setProperty('--dock-h',Math.ceil(dh)+'px');lastD=dh}}
+const ro=new ResizeObserver(measure);ro.observe($('.bnav'));
+new MutationObserver(()=>{const d=$('.dock');if(d)ro.observe(d);measure()}).observe($('main'),{childList:true,subtree:true});
+window.addEventListener('resize',measure);
 
 /* toast */
 let tt=null;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
