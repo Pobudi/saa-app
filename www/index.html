@@ -62,7 +62,7 @@ code{font:13.5px/1.4 ui-monospace,Menlo,monospace;background:var(--card2);paddin
 <header class="top"><div class="wrap" id="topbar"></div></header>
 
 <style>
-main.wrap{padding-top:16px;padding-bottom:calc(var(--nav-h) + var(--dock-h) + 28px)}
+main.wrap{padding-top:16px;padding-bottom:calc(var(--nav-h) + 20px)}
 .view[hidden]{display:none}
 /* home */
 .hero{background:var(--band);color:var(--bandink);border-radius:22px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;box-shadow:var(--sh)}
@@ -112,8 +112,8 @@ main.wrap{padding-top:16px;padding-bottom:calc(var(--nav-h) + var(--dock-h) + 28
 .dots{display:flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--or)}
 .tint{position:absolute;top:16px;z-index:2;font:800 18px Outfit,sans-serif;padding:6px 14px;border-radius:10px;border:3px solid;opacity:0;pointer-events:none;transform:rotate(-8deg)}
 .tint.l{left:16px;color:var(--bad);border-color:var(--bad)}.tint.r{right:16px;color:var(--ok);border-color:var(--ok);transform:rotate(8deg)}
-.dock{position:fixed;left:0;right:0;bottom:var(--nav-h);z-index:15;padding:10px 0 12px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
-.dock .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dock .wrap.one{grid-template-columns:1fr}
+.dock{position:sticky;bottom:var(--nav-h);z-index:15;margin:14px -16px 0;padding:10px 16px 12px;background:linear-gradient(to top,var(--bg) 72%,transparent)}
+.dock .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0}.dock .wrap.one{grid-template-columns:1fr}
 .dock .btn{min-height:56px;font-size:17px;border-radius:16px}
 .btn.again{background:var(--badbg);color:var(--bad);border-color:transparent}.btn.good{background:var(--okbg);color:var(--ok);border-color:transparent}
 .btn kbd{font:600 11px Inter,sans-serif;opacity:.6;border:1px solid currentColor;border-radius:4px;padding:0 4px}
@@ -370,7 +370,8 @@ function drawExam(){
  else $('#eCheck').onclick=check;
 }
 const ok=q=>q.a.length===ex.picked.size&&q.a.every(x=>ex.picked.has(x));
-function check(){const r=ex.q[ex.k],q=qOf(r),s=st(r.s),m=new Set(s.miss),good=ok(q);ex.checked=true;ex.res.push(good);if(good){ex.score++;m.delete(r.i)}else{ex.wr.push(r);m.add(r.i)}s.miss=[...m];bump();save();buzz(good?12:[10,40,10]);drawExam();requestAnimationFrame(()=>{measure();const w=$('.why');if(w)w.scrollIntoView({behavior:'smooth',block:'nearest'})})}
+function check(){const r=ex.q[ex.k],q=qOf(r),s=st(r.s),m=new Set(s.miss),good=ok(q);ex.checked=true;ex.res.push(good);if(good){ex.score++;m.delete(r.i)}else{ex.wr.push(r);m.add(r.i)}s.miss=[...m];bump();save();buzz(good?12:[10,40,10]);drawExam();requestAnimationFrame(()=>{measure();revealWhy()})}
+function revealWhy(){const w=$('.why'),d=$('.dock');if(!w)return;const top=$('.top').getBoundingClientRect().bottom+8,navTop=$('.bnav').getBoundingClientRect().top,wr=w.getBoundingClientRect(),dh=d?d.getBoundingClientRect().height:0,need=wr.height+dh+8,avail=navTop-top;let dy=need<=avail?(wr.bottom+dh+8)-navTop:wr.top-top;if(dy>0)window.scrollBy({top:dy,behavior:'smooth'})}
 
 /* recap */
 let rq='';
@@ -394,15 +395,15 @@ function drawRecapList(){
 /* settings */
 const enc=o=>'SAA1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=t=>{t=t.trim();if(!t.startsWith('SAA1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(5)))));if(!o||typeof o!=='object'||Array.isArray(o))throw 0;return o};
-const arms={};function arm(btn,key,label,fn){if(!arms[key]){arms[key]=1;btn.textContent=label;setTimeout(()=>{if(arms[key]){arms[key]=0;drawSettings()}},3000);return}arms[key]=0;fn()}
+const arms={};function arm(btn,key,label,fn){if(!arms[key]){const orig=btn.textContent;arms[key]=1;btn.textContent=label;setTimeout(()=>{if(arms[key]){arms[key]=0;if(btn.isConnected)btn.textContent=orig}},5000);return}arms[key]=0;fn()}
 function drawSettings(){
  const v=$('#v-settings');document.body.classList.remove('has-dock');
  v.innerHTML=`<div class="card"><h2>Sections done</h2><p>Mixed review and the home screen only use ticked sections. Any section can still be opened on its own.</p>
   <div class="row"><button class="btn" id="sUp">Tick up to section…</button><button class="btn" id="sClr">Clear all</button></div>
   <div class="dl">${S.map(s=>`<label><input type="checkbox" data-id="${s.id}" ${isDone(s.id)?'checked':''}><span class="n">${s.n}</span><span>${esc(s.title)}</span></label>`).join('')}</div></div>
- <div class="card"><h2>Move progress between devices</h2><p>Progress lives on this device. Export makes a code with your boxes, mistakes, scores, ticks and streak. Paste it into Import on another device.</p>
+ <div class="card"><h2>Move progress between devices</h2><p>Progress lives on this device. Export makes a code with your boxes, mistakes, scores, ticks and streak. Import merges it with what is here: each card keeps its higher box, best scores keep the higher value, streak days are combined, and ticked sections are added.</p>
   <div class="row"><button class="btn" id="exBtn">Export</button><button class="btn" id="imBtn">Import</button></div>
-  <div id="syncBox" hidden><textarea id="syncTxt" spellcheck="false" aria-label="Progress code"></textarea><button class="btn pri blk" id="syncAct"></button></div></div>
+  <div id="syncBox" hidden><textarea id="syncTxt" spellcheck="false" aria-label="Progress code"></textarea><button class="btn pri blk" id="syncAct"></button></div><p id="impRes" class="muted" style="margin:10px 0 0;font-size:14px" role="status"></p></div>
  <div class="card"><h2>Reset</h2><p>Clears flashcard boxes, mistakes and best scores for the chosen scope. Your ticks and streak stay.</p>
   <div class="row"><button class="btn danger" id="rScope">Reset ${esc(isMixed()?'all done sections':'section '+BY[scope].n)}</button></div></div>
  <p class="muted" style="text-align:center;font-size:13px;margin:18px 0">${S.length} sections · ${S.reduce((a,s)=>a+s.cards.length,0)} flashcards · ${S.reduce((a,s)=>a+s.quiz.length,0)} questions<br>Works fully offline</p>`;
@@ -412,11 +413,11 @@ function drawSettings(){
  $('#rScope').onclick=e=>arm(e.currentTarget,'rst','Tap again to reset',()=>{secs().forEach(s=>{store[s.id]={box:{},best:null,miss:[]}});if(isMixed())st('mixed').best=null;save();cs=null;ex=null;drawSettings();toast('Progress reset')});
  const box=$('#syncBox'),txt=$('#syncTxt'),actB=$('#syncAct');let mode='';
  $('#exBtn').onclick=()=>{mode='ex';box.hidden=false;txt.value=enc(store);txt.readOnly=true;actB.textContent='Copy code';txt.select()};
- $('#imBtn').onclick=()=>{mode='im';box.hidden=false;txt.value='';txt.readOnly=false;actB.textContent='Import and replace progress';txt.focus()};
+ $('#imBtn').onclick=()=>{mode='im';box.hidden=false;txt.value='';txt.readOnly=false;actB.textContent='Import and merge';txt.focus()};
  actB.onclick=async()=>{
   if(mode==='ex'){txt.select();try{await navigator.clipboard.writeText(txt.value);toast('Code copied')}catch(e){toast('Copy blocked, the code is selected')}return}
   let o;try{o=dec(txt.value)}catch(e){toast('That is not a valid progress code');return}
-  arm(actB,'imp','Tap again: replaces progress here',()=>{store=o;cfg();save();cs=null;ex=null;if(!(scope==='mixed'||BY[scope]))scope='mixed';drawSettings();toast('Progress imported')})};
+  const r=mergeIn(o);save();cs=null;ex=null;box.hidden=true;txt.value='';drawTop();drawSettings();$('#impRes').textContent=r;toast('Progress imported')};
 }
 function openUpTo(){
  $('#sheetH').textContent='Tick everything up to…';
@@ -431,6 +432,17 @@ function measure(){const n=$('.bnav').getBoundingClientRect().height,d=$('.dock'
 const ro=new ResizeObserver(measure);ro.observe($('.bnav'));
 new MutationObserver(()=>{const d=$('.dock');if(d)ro.observe(d);measure()}).observe($('main'),{childList:true,subtree:true});
 window.addEventListener('resize',measure);
+
+/* import: merge, never lose progress on either side */
+function mergeIn(o){let cards=0,secsN=0;
+ for(const s of S){const src=o[s.id];if(!src||typeof src!=='object')continue;secsN++;const dst=st(s.id),sb=src.box&&typeof src.box==='object'?src.box:{};
+  for(const k in sb){const i=+k,v=+sb[k];if(!(i>=0&&i<s.cards.length)||!(v>=1&&v<=5))continue;if(v>(dst.box[i]||1)){dst.box[i]=v;cards++}}
+  if(typeof src.best==='number')dst.best=Math.max(dst.best||0,src.best);
+  if(Array.isArray(src.miss))dst.miss=[...new Set([...dst.miss,...src.miss.filter(i=>Number.isInteger(i)&&i>=0&&i<s.quiz.length)])]}
+ if(o.mixed&&typeof o.mixed.best==='number')st('mixed').best=Math.max(st('mixed').best||0,o.mixed.best);
+ let days=0;if(o._act&&o._act.days&&typeof o._act.days==='object'){const a=act().days;for(const k in o._act.days){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const v=+o._act.days[k]||0;if(v>(a[k]||0)){if(!a[k])days++;a[k]=v}}}
+ let ticks=0;if(o._cfg&&Array.isArray(o._cfg.done)){const d=new Set(cfg().done);for(const id of o._cfg.done)if(BY[id]&&!d.has(id)){d.add(id);ticks++}cfg().done=S.map(s=>s.id).filter(id=>d.has(id))}
+ return `Merged ${secsN} sections: ${cards} card${cards===1?'':'s'} moved up a box, ${days} new study day${days===1?'':'s'}, ${ticks} section${ticks===1?'':'s'} newly ticked. Streak is now ${streak()}.`}
 
 /* toast */
 let tt=null;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
