@@ -342,7 +342,13 @@ function bindSwipe(){
 
 /* exam */
 let ex=null;
-function startExam(onlyMiss){const list=secs();let q=shuffle(onlyMiss?missRefs(list):quizRefs(list));const full=!onlyMiss;if(isMixed()&&!onlyMiss)q=q.slice(0,MIXQ);ex={q,k:0,picked:new Set(),checked:false,score:0,res:[],wr:[],full,miss:onlyMiss}}
+const seen=r=>{const v=(pk(r.s).qs||{})[r.i];return Array.isArray(v)?v:[0,0]};
+const coverage=list=>{const r=quizRefs(list);return [r.filter(x=>seen(x)[0]>0).length,r.length]};
+function startExam(onlyMiss){const list=secs();let q;
+ if(onlyMiss)q=shuffle(missRefs(list));
+ else if(isMixed()){q=shuffle(quizRefs(list)).map(r=>[r,seen(r)]).sort((a,b)=>a[1][0]-b[1][0]||a[1][1]-b[1][1]).slice(0,MIXQ).map(x=>x[0]);shuffle(q)}
+ else q=shuffle(quizRefs(list));
+ ex={q,perm:q.map(r=>shuffle(qOf(r).o.map((_,j)=>j))),k:0,picked:new Set(),checked:false,score:0,res:[],wr:[],full:!onlyMiss,miss:onlyMiss}}
 function drawExam(){
  const v=$('#v-exam');document.body.classList.remove('has-dock');
  if(isMixed()&&!DONE().length){v.innerHTML=`<div class="empty"><h2>Nothing to test yet</h2><p>Mark the sections you have finished in Settings.</p><button class="btn pri" id="toSet2">Open Settings</button></div>`;$('#toSet2').onclick=()=>go('settings');return}
@@ -352,7 +358,7 @@ function drawExam(){
   const pct=ex.score/ex.q.length,s=st(scope);if(ex.full){s.best=Math.max(s.best||0,pct);save()}
   const mr=missRefs(secs()).length,pass=pct>=PASS;
   v.innerHTML=`<div class="res"><div class="ring">${ring(pct,150,12,pass?'var(--ok)':'var(--bad)','var(--line)')}<b>${Math.round(pct*100)}%<small>${ex.score} of ${ex.q.length}</small></b></div>
-  <h2 style="font-size:24px">${pass?'Above the pass mark':'Below the pass mark'}</h2><p class="muted" style="margin:6px 0 18px">The real exam needs about 72%.${ex.full&&s.best!=null?' Best score here: '+Math.round(s.best*100)+'%.':''}</p>
+  <h2 style="font-size:24px">${pass?'Above the pass mark':'Below the pass mark'}</h2><p class="muted" style="margin:6px 0 18px">The real exam needs about 72%.${ex.full&&s.best!=null?' Best score here: '+Math.round(s.best*100)+'%.':''}<br>${(c=>`You have now answered ${c[0]} of ${c[1]} questions${isMixed()?' in your done sections':' in this section'}.`)(coverage(secs()))}</p>
   <div class="row" style="justify-content:center"><button class="btn pri" id="eNew">${isMixed()?'New random '+MIXQ:'Run all again'}</button>${mr?`<button class="btn or" id="eMiss">Retry ${mr} mistake${mr===1?'':'s'}</button>`:''}</div>
   ${ex.wr.length?`<div class="wl"><div class="grp" style="margin:6px 4px 0"><h2>Review your mistakes</h2><span>${ex.wr.length}</span></div>${ex.wr.map(r=>{const q=qOf(r);return `<details><summary>${q.q}</summary><p><b style="color:var(--ok)">Answer: ${q.a.map(i=>q.o[i]).join(' + ')}</b><br>${q.w}</p></details>`}).join('')}</div>`:''}</div>`;
   $('#eNew').onclick=()=>{startExam(false);drawExam();window.scrollTo({top:0})};if($('#eMiss'))$('#eMiss').onclick=()=>{startExam(true);drawExam();window.scrollTo({top:0})};return}
@@ -362,7 +368,7 @@ function drawExam(){
  <div class="qtop"><span>Question ${ex.k+1} of ${ex.q.length}${ex.miss?' · mistakes':''}</span><span>Score ${ex.score}</span></div>
  ${isMixed()?`<div class="chip" style="margin-bottom:10px">${esc(tag(r))}</div>`:''}
  <p class="qtext">${q.q} ${q.x?'<span class="xtag">Beyond the course</span>':''}</p>${q.multi?'<span class="multi">Choose TWO</span>':''}
- <div class="opts">${q.o.map((o,j)=>{let c='';if(ex.checked){if(q.a.includes(j))c='right';else if(ex.picked.has(j))c='wrong'}return `<button class="opt ${c}" data-j="${j}" aria-pressed="${ex.picked.has(j)}" ${ex.checked?'disabled':''}><span class="k">${'ABCDE'[j]}</span><span>${o}</span></button>`}).join('')}</div>
+ <div class="opts">${ex.perm[ex.k].map((j,d)=>{const o=q.o[j];let c='';if(ex.checked){if(q.a.includes(j))c='right';else if(ex.picked.has(j))c='wrong'}return `<button class="opt ${c}" data-j="${j}" aria-pressed="${ex.picked.has(j)}" ${ex.checked?'disabled':''}><span class="k">${'ABCDE'[d]}</span><span>${o}</span></button>`}).join('')}</div>
  ${ex.checked?`<div class="why ${ok(q)?'ok':'bad'}"><b>${ok(q)?'Correct':'Not quite'}</b>${q.w}</div>`:''}
  <div class="dock"><div class="wrap one">${ex.checked?`<button class="btn pri" id="eNext">${ex.k+1<ex.q.length?'Next question':'See results'}</button>`:`<button class="btn pri" id="eCheck" ${ex.picked.size!==need?'disabled':''}>${ex.picked.size<need&&q.multi?'Pick '+(need-ex.picked.size)+' more':'Check answer'}</button>`}</div></div>`;
  v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(q.multi){if(ex.picked.has(j))ex.picked.delete(j);else if(ex.picked.size<2)ex.picked.add(j)}else ex.picked=new Set([j]);drawExam()});
@@ -370,7 +376,7 @@ function drawExam(){
  else $('#eCheck').onclick=check;
 }
 const ok=q=>q.a.length===ex.picked.size&&q.a.every(x=>ex.picked.has(x));
-function check(){const r=ex.q[ex.k],q=qOf(r),s=st(r.s),m=new Set(s.miss),good=ok(q);ex.checked=true;ex.res.push(good);if(good){ex.score++;m.delete(r.i)}else{ex.wr.push(r);m.add(r.i)}s.miss=[...m];bump();save();buzz(good?12:[10,40,10]);drawExam();requestAnimationFrame(()=>{measure();revealWhy()})}
+function check(){const r=ex.q[ex.k],q=qOf(r),s=st(r.s),m=new Set(s.miss),good=ok(q);ex.checked=true;ex.res.push(good);if(good){ex.score++;m.delete(r.i)}else{ex.wr.push(r);m.add(r.i)}s.miss=[...m];const qs=s.qs&&typeof s.qs==='object'?s.qs:(s.qs={}),pv=seen(r);store._qc=(+store._qc||0)+1;qs[r.i]=[pv[0]+1,store._qc];bump();save();buzz(good?12:[10,40,10]);drawExam();requestAnimationFrame(()=>{measure();revealWhy()})}
 function revealWhy(){const w=$('.why'),d=$('.dock');if(!w)return;const top=$('.top').getBoundingClientRect().bottom+8,navTop=$('.bnav').getBoundingClientRect().top,wr=w.getBoundingClientRect(),dh=d?d.getBoundingClientRect().height:0,need=wr.height+dh+8,avail=navTop-top;let dy=need<=avail?(wr.bottom+dh+8)-navTop:wr.top-top;if(dy>0)window.scrollBy({top:dy,behavior:'smooth'})}
 
 /* recap */
@@ -439,6 +445,8 @@ function mergeIn(o){let cards=0,secsN=0;
   for(const k in sb){const i=+k,v=+sb[k];if(!(i>=0&&i<s.cards.length)||!(v>=1&&v<=5))continue;if(v>(dst.box[i]||1)){dst.box[i]=v;cards++}}
   if(typeof src.best==='number')dst.best=Math.max(dst.best||0,src.best);
   if(Array.isArray(src.miss))dst.miss=[...new Set([...dst.miss,...src.miss.filter(i=>Number.isInteger(i)&&i>=0&&i<s.quiz.length)])]}
+ for(const s of S){const src=o[s.id];if(!src||!src.qs||typeof src.qs!=='object')continue;const dq=st(s.id).qs&&typeof st(s.id).qs==='object'?st(s.id).qs:(st(s.id).qs={});for(const k in src.qs){const i=+k,v=src.qs[k];if(!(i>=0&&i<s.quiz.length)||!Array.isArray(v))continue;const c=dq[i]||[0,0];dq[i]=[Math.max(c[0],+v[0]||0),Math.max(c[1],+v[1]||0)]}}
+ if(typeof o._qc==='number')store._qc=Math.max(+store._qc||0,o._qc);
  if(o.mixed&&typeof o.mixed.best==='number')st('mixed').best=Math.max(st('mixed').best||0,o.mixed.best);
  let days=0;if(o._act&&o._act.days&&typeof o._act.days==='object'){const a=act().days;for(const k in o._act.days){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const v=+o._act.days[k]||0;if(v>(a[k]||0)){if(!a[k])days++;a[k]=v}}}
  let ticks=0;if(o._cfg&&Array.isArray(o._cfg.done)){const d=new Set(cfg().done);for(const id of o._cfg.done)if(BY[id]&&!d.has(id)){d.add(id);ticks++}cfg().done=S.map(s=>s.id).filter(id=>d.has(id))}
